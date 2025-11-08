@@ -1,0 +1,41 @@
+from itertools import permutations
+
+def is_valid_number(num_str):
+    if len(set(num_str)) != 6:
+        return False
+    
+    for i in range(len(num_str) - 1):
+        current_digit = int(num_str[i])
+        next_digit = int(num_str[i + 1])
+        
+        if (current_digit % 2) == (next_digit % 2):
+            return False
+    
+    return True
+
+def main():
+    count = 0
+    valid_numbers = []
+    
+    digits = [str(i) for i in range(10)]
+    
+    for perm in permutations(digits, 6):
+        
+        if perm[0] == '0':
+            continue
+            
+        number_str = ''.join(perm)
+        
+        if number_str[-1] not in ['0', '5']:
+            continue
+        
+        if is_valid_number(number_str):
+            count += 1
+            valid_numbers.append(number_str)
+    
+    print(f"Количество чисел: {count}")
+    print("Примеры чисел:")
+    for i in range(min(10, len(valid_numbers))):
+        print(valid_numbers[i])
+    
+    return count
