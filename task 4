@@ -6,7 +6,7 @@ def solve():
     
     for p in permutations(digits, 6):
         num = ''.join(p)
-     
+        
         if num[0] == '0':
             continue
         
